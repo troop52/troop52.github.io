@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSA Troop 52 - Danbury, CT</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crete+Round&family=Montserrat:wght@400;600;800&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        a {
+            cursor: default !important;
+            cursor: default;
+        }
+        html {
+           
+  -webkit-user-select: none; /* Safari */
+  user-select: none;         /* Standard syntax */
+  cursor: default;
+      cursor: default !important;
+      a {
+          cursor: default;
+      }
+
+}
+body {
+    -webkit-user-select: none; /* Safari */
+    user-select: none;         /* Standard syntax */
+    cursor: default;
+        cursor: default !important;
+        a {
+            cursor: default;
+            text-decoration:none;
+        }
+} 
+        :root {
+            --forest-green: #2d5a27;
+            --army-green: #4a6b42;
+            --khaki-dark: #b89c66;
+            --khaki-light: #f4edd8;
+            --wood-brown: #5c4033;
+            --campfire-orange: #ff6b35;
+            --night-sky: #13221b;
+            --text-dark: #2b3a2f;
+            --text-light: #f4edd8;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.2);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --cursor: default;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: default !important;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--khaki-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+            cursor: default !important;
+        }
+
+        /* Scrapbook/Field Guide Textures */
+        .scout-texture {
+            background-image: radial-gradient(var(--army-green) 0.5px, transparent 0.5px), radial-gradient(var(--army-green) 0.5px, var(--khaki-light) 0.5px);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.03;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* React-style App Container */
+        #app-root {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 968px) {
+            #app-root {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- SIDEBAR NAVIGATION (Field Guide Style) --- */
+        sidebar {
+            background: var(--night-sky);
+            color: var(--text-light);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            border-right: 6px solid var(--wood-brown);
+            box-shadow: var(--shadow-lg);
+            z-index: 10;
+        }
+
+        .troop-brand {
+            text-align: center;
+            border-bottom: 2px dashed var(--khaki-dark);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .troop-logo {
+            font-size: 3rem;
+            color: var(--campfire-orange);
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+            animation: flicker 2s infinite ease-in-out;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 4px 8px var(--campfire-orange)); }
+        }
+
+        .troop-brand h1 {
+            font-family: 'Crete Round', serif;
+            font-size: 1.8rem;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .troop-brand span {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            color: var(--khaki-dark);
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            cursor: default;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--khaki-dark);
+        }
+
+        .nav-item:hover {
+            background: rgba(255,255,255,0.05);
+            color: var(--campfire-orange);
+            cursor:default;
+        }
+
+        .nav-item.active {
+            background: var(--forest-green);
+            color: var(--text-light);
+            border: 1px solid var(--khaki-dark);
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+            cursor: default;
+        }
+
+        .nav-item.active i {
+            color: var(--campfire-orange);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            font-size: 0.8rem;
+            text-align: center;
+            color: rgba(244,237,216,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* --- MAIN VIEWPORT --- */
+        main {
+            padding: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 768px) {
+            main { padding: 1.5rem; }
+        }
+
+        /* Simulated React Router / View Transitions */
+        .view-panel {
+            display: none;
+            animation: mount 0.4s ease forwards;
+        }
+
+        .view-panel.active {
+            display: block;
+        }
+
+        @keyframes mount {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.view-title {
+            font-family: 'Crete Round', serif;
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2.view-title::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 4px;
+            background: var(--campfire-orange);
+            margin-top: 0.25rem;
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-style: italic;
+            color: var(--wood-brown);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        /* --- DASHBOARD / HOME --- */
+        .grid-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            border-bottom: 5px solid var(--army-green);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: var(--campfire-orange);
+            margin-bottom: 1rem;
+        }
+
+        .quick-info-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .quick-info-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* --- INTERACTIVE COMPONENT: ADVENTURE COMPASS --- */
+        .compass-widget {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(#2d5a27, #13221b);
+            color: #fff;
+            border-radius: 50%;
+            width: 260px;
+            height: 260px;
+            margin: 2rem auto;
+            position: relative;
+            border: 8px solid var(--wood-brown);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .compass-dial {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .compass-needle {
+            position: absolute;
+            top: 10%; left: 50%;
+            width: 6px; height: 80%;
+            background: linear-gradient(to bottom, #ff3333 50%, #dddddd 50%);
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        .compass-label {
+            position: absolute;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        .label-n { top: 10px; left: 50%; transform: translateX(-50%); color: #ff3333; }
+        .label-s { bottom: 10px; left: 50%; transform: translateX(-50%); }
+        .label-e { right: 15px; top: 50%; transform: translateY(-50%); }
+        .label-w { left: 15px; top: 50%; transform: translateY(-50%); }
+
+        /* --- INTERACTIVE COMPONENT: GEAR CHECKLIST (React-like State) --- */
+        .checklist-builder {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .checklist-progress-bar {
+            background: #e0e0e0;
+            height: 12px;
+            border-radius: 6px;
+            margin: 1rem 0 2rem;
+            overflow: hidden;
+        }
+
+        .checklist-progress-fill {
+            height: 100%;
+            background: var(--forest-green);
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .checklist-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .checkbox-wrapper {
+            background: var(--khaki-light);
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: default;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            user-select: none;
+        }
+
+        .checkbox-wrapper:hover {
+            border-color: var(--khaki-dark);
+        }
+
+        .checkbox-wrapper.checked {
+            background: rgba(45, 90, 39, 0.15);
+            border-color: var(--forest-green);
+            text-decoration: line-through;
+            color: var(--wood-brown);
+        }
+
+        .checkbox-wrapper input {
+            display: none;
+        }
+
+        .checkbox-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--army-green);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .checkbox-wrapper.checked .checkbox-custom::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            font-size: 0.75rem;
+            color: var(--forest-green);
+        }
+
+        /* --- INTERACTIVE COMPONENT: MERIT BADGE EXPLORER --- */
+        .badge-filters {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: #fff;
+            border: 1px solid var(--khaki-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: default;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--campfire-orange);
+            color: #fff;
+            border-color: var(--campfire-orange);
+            cursor: default;
+        }
+
+        .badge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .badge-item {
+            background: #fff;
+            border-radius: 50%;
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            border: 4px solid var(--khaki-dark);
+            transition: var(--transition);
+            cursor: default;
+            position: relative;
+        }
+
+        .badge-item:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: var(--shadow-lg);
+            z-index: 2;
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            color: var(--forest-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .badge-overlay {
+            position: absolute;
+            background: rgba(19, 34, 27, 0.95);
+            color: #fff;
+            border-radius: 50%;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .badge-item:hover .badge-overlay {
+            opacity: 1;
+        }
+
+        /* --- INTERACTIVE COMPONENT: KNOT TYING WORKSHOP --- */
+        .knot-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .knot-container { grid-template-columns: 1fr; }
+        }
+
+        .knot-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .knot-card {
+            background: #fff;
+            padding: 1.2rem;
+            border-radius: 8px;
+            cursor: default;
+            border-left: 5px solid transparent;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .knot-card:hover, .knot-card.active {
+            border-left-color: var(--campfire-orange);
+            background: #faf8f2;
+            transform: translateX(5px);
+        }
+
+        .knot-display {
+            background: var(--night-sky);
+            border-radius: 12px;
+            padding: 2rem;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            text-align: center;
+            position: relative;
+            border: 4px dashed var(--khaki-dark);
+        }
+
+        .rope-canvas {
+            width: 100%;
+            height: 150px;
+            margin: 1rem 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Dynamic Rope SVG Generator Mimic */
+        .rope-graphics {
+            width: 80%;
+            stroke: var(--khaki-dark);
+            stroke-width: 12;
+            fill: none;
+            stroke-linecap: round;
+            stroke-dasharray: 8 4;
+            transition: all 0.5s ease;
+        }
+
+        /* Contact Details Form Box */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+
+        .scout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .scout-input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--khaki-dark);
+            background: #fff;
+            font-family: inherit;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .scout-input:focus {
+            border-color: var(--forest-green);
+        }
+
+        .btn-scout {
+            background: var(--campfire-orange);
+            color: #fff;
+            padding: 0.9rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: default;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-scout:hover {
+            background: #e0531f;
+            box-shadow: var(--shadow-lg);
+            cursor:default;
+        }
+
+        .social-button-facebook {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1877F2;
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: var(--transition);
+        }
+        .social-button-facebook:hover {
+            background: #145dbf;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scout-texture"></div>
+
+    <div id="app-root">
+        <sidebar>
+            <div class="troop-brand">
+                <div class="troop-logo"><i class="fas fa-campground"></i></div>
+                <h1>TROOP 52</h1>
+                <span>Danbury, CT</span>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item active" data-target="home">
+                    <i class="fas fa-compass"></i> Home
+                </li>
+                <li class="nav-item" data-target="news">
+                    <i class="fas fa-newspaper"></i> News
+                </li>
+                <li class="nav-item" data-target="knots">
+                    <i class="fas fa-bezier-curve"></i> Knot Workshop
+                </li>
+                <li class="nav-item" data-target="gear">
+                    <i class="fas fa-toolbox"></i> Pack Builder
+                </li>
+                <li class="nav-item" data-target="contact">
+                    <i class="fas fa-map-signs"></i> Contact
+                </li>
+            </ul>
+
+
+        </sidebar>
+
+        <main>
+            
+            <div id="panel-home" class="view-panel active">
+                <h2 class="view-title">Welcome to Troop 52</h2>
+                <p class="subtitle">Scouts BSA Troop 52 — Building Character, Adventure, and Leaders of Tomorrow.</p>
+
+                <div class="grid-dashboard">
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-clock"></i></div>
+                        <h3>Meeting Details</h3>
+                        <ul class="quick-info-list">
+                            <li><i class="fas fa-calendar-day"></i> Every Tuesday Night</li>
+                            <li><i class="fas fa-clock"></i> 7:30 PM — 9:00 PM</li>
+                            <li><i class="fas fa-map-marker-alt"></i> King Street United Church of Christ</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-icon"><i class="fas fa-user-shield"></i></div>
+                        <h3>Troop Leadership</h3>
+                        <ul class="quick-info-list">
+                            <li><i class="fas fa-user-tie"></i> <strong>Tom Bussman</strong> <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Scoutmaster (Boys Troop)</li>
+                            <li><i class="fas fa-user-friends"></i> <strong>Timothy Smith</strong> <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Chartered Org Representative</li>
+                        </ul>
+                    </div>
+
+                    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <div class="card-icon"><i class="fas fa-compass-drafting"></i></div>
+                            <h3>Orientation Check</h3>
+                            <p style="font-size:0.9rem;">Interact with our wilderness simulator compass to point yourself towards adventure.</p>
+                        </div>
+                        <div class="compass-widget" onclick="rotateCompass()">
+                            <div class="compass-dial" id="compassDial">
+                                <div class="compass-label label-n">N</div>
+                                <div class="compass-label label-e">E</div>
+                                <div class="compass-label label-s">S</div>
+                                <div class="compass-label label-w">W</div>
+                                <div class="compass-needle"></div>
+                            </div>
+                        </div>
+                        <p style="text-align:center; font-size:0.75rem; color:var(--khaki-dark)">Click compass to spin dial</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h3>Sponsorship & Community</h3>
+                    <p style="margin-top: 0.5rem;">Troop 52 is proudly hosted by the <strong>King Street United Church of Christ</strong> in Danbury, CT. Alongside our brother unit, we share a rich heritage of service, wilderness expeditions, high-adventure camping, and community leadership development for youths aged 11 through 17.</p>
+                    <a href="https://www.facebook.com/profile.php?id=100064451332205" target="_blank" class="social-button-facebook">
+                        <i class="fab fa-facebook-square"></i> Follow Our Dynamic Activities Layout on Facebook
+                    </a>
+                </div>
+            </div>
+
+            <div id="panel-news" class="view-panel">
+                <h2 class="view-title">Troop News</h2>
+                <p class="subtitle">Latest updates, announcements, and highlights from Troop 52.</p>
+                
+                <img src="d1288dsauj/2dsaud8h.png" alt="RJ EAGLE" style="width:100%; border-radius:12px; box-shadow: var(--shadow-sm); margin-bottom:1.5rem;">
+
+                  
+
+                    
+                </div>
+            </div>
+
+            <div id="panel-badges" class="view-panel">
+                <h2 class="view-title">Merit Badge Explorer</h2>
+                <p class="subtitle">Filter through core requirements and track specialized skills.</p>
+                
+                <div class="badge-filters">
+                    <button class="filter-btn active" onclick="filterBadges('all')">All Badges</button>
+                    <button class="filter-btn" onclick="filterBadges('eagle')">Eagle Required</button>
+                    <button class="filter-btn" onclick="filterBadges('outdoor')">Outdoors</button>
+                    <button class="filter-btn" onclick="filterBadges('stem')">STEM/Crafts</button>
+                </div>
+
+                <div class="badge-grid" id="badgeGrid">
+                    </div>
+            </div>
+
+            <div id="panel-knots" class="view-panel">
+                <h2 class="view-title">Interactive Knot-Tying</h2>
+                <p class="subtitle">Master your structural rigging. Select a fundamental scout knot to practice configuration.</p>
+                
+                <div class="knot-container">
+                    <div class="knot-selector" id="knotSelector">
+                        </div>
+                    <div class="knot-display">
+                        <h3 id="knotTitle">Square Knot</h3>
+                        <p id="knotUse" style="font-size: 0.9rem; color: var(--khaki-light); margin: 0.5rem 0 1rem;">Used for joining two ropes of equal diameter.</p>
+                        <div class="rope-canvas">
+                            <svg viewBox="0 0 200 100" style="width:100%; height:100%;">
+                                <path id="ropePath" class="rope-graphics" d="M 20 50 Q 100 50 180 50" />
+                            </svg>
+                        </div>
+                        <div id="knotTip" style="font-size: 0.8rem; font-style: italic; color: var(--khaki-dark);">"Left over right, right over left!"</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-gear" class="view-panel">
+                <h2 class="view-title">Expedition Pack Builder</h2>
+                <p class="subtitle">An interactive application state engine to prepare you for weekend campouts.</p>
+                
+                <div class="checklist-builder">
+                    <h3>Your Camping Gear Progress</h3>
+                    <div class="checklist-progress-bar">
+                        <div class="checklist-progress-fill" id="checklistProgress"></div>
+                    </div>
+
+                    <div class="checklist-items" id="checklistItems">
+                        </div>
+                </div>
+            </div>
+
+            <div id="panel-contact" class="view-panel">
+                <h2 class="view-title">Join the Adventure Trail</h2>
+                <p class="subtitle">Ready to learn survival skills, leadership, and experience high adventure?</p>
+
+                <div class="contact-layout">
+
+
+                    <div>
+                        <div class="card" style="margin-bottom: 1.5rem;">
+                            <h3>Direct Contact</h3>
+                            <ul class="quick-info-list">
+                                <li><i class="fas fa-envelope"></i> <strong><button style="background-color:black; color:white; padding-left:5px; padding-right:5px; border-radius:5px;" onclick="window.location.href='mailto:troop52danbury@gmail.com'" style="background:none; border:none; color:inherit; text-decoration:none; cursor:pointer;">troop52danbury@gmail.com</button></strong></li>
+                                <li><i class="fas fa-map-pin"></i> 201 King Street, Danbury, CT 06811</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="background: var(--army-green); color: white;">
+                            <h3>Looking for the Girls' Troop?</h3>
+                            <p style="font-size: 0.9rem; margin-top:0.5rem;"><strong>Troop 252</strong> is our sister unit meeting at the exact same time and place! Led by Scoutmaster Connie Hemphill. You can reach out directly via: <br><strong style="color:var(--campfire-orange)"><button onclick="window.location.href='mailto:troop252danbury@gmail.com'" style="background-color:white; padding-left:5px; padding-right:5px; border-radius:5px; text-decoration: none;">troop252danbury@gmail.com</button></strong></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        /* --- APPLICATION STATE MANAGEMENT --- */
+        const APP_STATE = {
+            activeView: 'home',
+            compassRotation: 45,
+            gearItems: [
+                { id: 1, name: 'Sleeping Bag & Pad', checked: false },
+                { id: 2, name: 'Official Uniform (Class A)', checked: false },
+                { id: 3, name: 'Pocket Knife (Totin Chip)', checked: false },
+                { id: 4, name: 'Headlamp & Batteries', checked: false },
+                { id: 5, name: 'Mess Kit & Water Bottle', checked: false },
+                { id: 6, name: 'Rain Poncho / Gear', checked: false },
+                { id: 7, name: 'Personal First Aid Kit', checked: false },
+                { id: 8, name: 'Scout Handbook', checked: false }
+            ],
+            badges: [
+                { title: 'First Aid', icon: 'fa-briefcase-medical', type: 'eagle', desc: 'Handle emergencies with cool-headed capability.' },
+                { title: 'Camping', icon: 'fa-tent', type: 'eagle outdoor', desc: 'Master the wilderness over 20+ nights under canvas.' },
+                { title: 'Navigation', icon: 'fa-map', type: 'outdoor', desc: 'Orienteering with map, compass, and celestial landmarks.' },
+                { title: 'Cooking', icon: 'fa-utensils', type: 'eagle', desc: 'Build fires, manage wood stoves, and feed your patrol.' },
+                { title: 'Pioneering', icon: 'fa-link', type: 'outdoor', desc: 'Build functional towers, bridges, and structures with rope.' },
+                { title: 'Environmental', icon: 'fa-seedling', type: 'eagle', desc: 'Conduct environmental impact and ecosystem studies.' },
+                { title: 'Space Exploration', icon: 'fa-rocket', type: 'stem', desc: 'Build, launch, and understand dynamic rocket flight pathways.' },
+                { title: 'Robotics', icon: 'fa-robot', type: 'stem', desc: 'Design automated feedback loops and mechanisms.' }
+            ],
+            knots: [
+                { name: 'Square Knot', use: 'Joining two ropes of equal width.', tip: 'Left over right, right over left.', path: 'M 20 50 Q 60 20 100 50 T 180 50' },
+                { name: 'Clove Hitch', use: 'Securing a rope to a tree or post structural load.', tip: 'Two loops that cross over each other.', path: 'M 40 20 C 40 80, 160 20, 160 80' },
+                { name: 'Bowline', use: 'Forming a secure fixed loop at the end of a line.', tip: 'The rabbit comes out of the hole, around the tree...', path: 'M 30 80 Q 100 0 120 50 C 130 80, 70 80, 80 50' },
+                { name: 'Taut-Line Hitch', use: 'Adjustable loop for dynamic tent guy-lines.', tip: 'Three coils inside, one hitch outside.', path: 'M 20 30 L 120 30 Q 150 60 120 80 L 40 80' }
+            ],
+            activeKnotIndex: 0
+        };
+
+        /* --- INITIALIZATION & ROUTER INTERACTION HANDLERS --- */
+        document.addEventListener("DOMContentLoaded", () => {
+            initNavigation();
+            renderGearChecklist();
+            renderBadges();
+            renderKnots();
+        });
+
+        function initNavigation() {
+            document.querySelectorAll(".nav-item").forEach(item => {
+                item.addEventListener("click", (e) => {
+                    const targetView = item.getAttribute("data-target");
+                    
+                    // Update active class on side nav
+                    document.querySelectorAll(".nav-item").forEach(i => i.classList.remove("active"));
+                    item.classList.add("active");
+
+                    // View-switcher panel visibility management
+                    document.querySelectorAll(".view-panel").forEach(panel => panel.classList.remove("active"));
+                    document.getElementById(`panel-${targetView}`).classList.add("active");
+                    
+                    APP_STATE.activeView = targetView;
+                });
+            });
+        }
+
+        /* --- COMPASS ENGINE --- */
+        function rotateCompass() {
+            APP_STATE.compassRotation += Math.floor(Math.random() * 360) + 90;
+            document.getElementById("compassDial").style.transform = `rotate(${APP_STATE.compassRotation}deg)`;
+        }
+
+        /* --- EXPEDITION PACK ENGINE (STATE REDUCER & SYNC) --- */
+        function toggleGear(id) {
+            const item = APP_STATE.gearItems.find(g => g.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                renderGearChecklist(); // Re-render target node component hierarchy
+            }
+        }
+
+        function renderGearChecklist() {
+            const container = document.getElementById("checklistItems");
+            container.innerHTML = "";
+
+            let checkedCount = 0;
+
+            APP_STATE.gearItems.forEach(item => {
+                if (item.checked) checkedCount++;
+
+                const wrapper = document.createElement("div");
+                wrapper.className = `checkbox-wrapper ${item.checked ? 'checked' : ''}`;
+                wrapper.setAttribute("onclick", `toggleGear(${item.id})`);
+
+                wrapper.innerHTML = `
+                    <div class="checkbox-custom"></div>
+                    <span>${item.name}</span>
+                `;
+                container.appendChild(wrapper);
+            });
+
+            // Calculate state percentage metrics
+            const progressPercent = (checkedCount / APP_STATE.gearItems.length) * 100;
+            document.getElementById("checklistProgress").style.width = `${progressPercent}%`;
+        }
+
+        /* --- BADGE HUB FILTER CONTROLLER --- */
+        function filterBadges(type) {
+            // Update filter button styling state
+            const target = event.target;
+            document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+            target.classList.add("active");
+
+            renderBadges(type);
+        }
+
+        function renderBadges(filterType = 'all') {
+            const grid = document.getElementById("badgeGrid");
+            grid.innerHTML = "";
+
+            APP_STATE.badges.forEach(badge => {
+                if (filterType !== 'all' && !badge.type.includes(filterType)) return;
+
+                const card = document.createElement("div");
+                card.className = "badge-item";
+                card.innerHTML = `
+                    <i class="fas ${badge.icon} badge-icon"></i>
+                    <div class="badge-title">${badge.title}</div>
+                    <div class="badge-overlay">${badge.desc}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /* --- KNOT DISPLAY MANAGEMENT ENGINE --- */
+        function selectKnot(idx) {
+            APP_STATE.activeKnotIndex = idx;
+            renderKnots();
+        }
+
+        function renderKnots() {
+            const selector = document.getElementById("knotSelector");
+            selector.innerHTML = "";
+
+            APP_STATE.knots.forEach((knot, index) => {
+                const card = document.createElement("div");
+                card.className = `knot-card ${index === APP_STATE.activeKnotIndex ? 'active' : ''}`;
+                card.setAttribute("onclick", `selectKnot(${index})`);
+                card.innerHTML = `<h4>${knot.name}</h4><p style="font-size:0.8rem; opacity:0.7;">${knot.use.substring(0,40)}...</p>`;
+                selector.appendChild(card);
+            });
+
+            // Update interactive layout values based on currently parsed state pointers
+            const activeKnot = APP_STATE.knots[APP_STATE.activeKnotIndex];
+            document.getElementById("knotTitle").innerText = activeKnot.name;
+            document.getElementById("knotUse").innerText = activeKnot.use;
+            document.getElementById("knotTip").innerText = `"${activeKnot.tip}"`;
+            document.getElementById("ropePath").setAttribute("d", activeKnot.path);
+        }
+
+        /* --- ACTIONS / DISPATCH ALERTS --- */
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("🔥 Signal Fire Lit! Your digital request data packet has been constructed and dispatched successfully. The Troop 52 Leadership patrol will reach out via email shortly.");
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
